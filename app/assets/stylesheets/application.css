@@ -573,6 +573,15 @@ code {
     white-space: nowrap;
   }
 
+  .sender-mode-tabs {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sender-mode-tab {
+    width: 100%;
+    text-align: center;
+  }
 
   header.app-header {
     margin-bottom: 16px;
@@ -600,6 +609,91 @@ code {
   }
 }
 
+/* Sender Mode Tabs */
+.sender-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.sender-mode-tab {
+  background: #f1f5f9;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.sender-mode-tab:hover {
+  border-color: var(--primary);
+  color: var(--text-color);
+}
+
+.sender-mode-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.sender-mode-panel {
+  display: none;
+}
+
+.sender-mode-panel.active {
+  display: block;
+}
+
+/* Burst Result Box */
+.burst-result-card {
+  margin-top: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  padding: 14px;
+}
+
+.burst-result-card.success {
+  border-color: var(--success-border);
+  background: #f0fdf4;
+}
+
+.burst-result-card.partial {
+  border-color: var(--warning-border);
+  background: #fffbeb;
+}
+
+.burst-result-card.error {
+  border-color: var(--danger-border);
+  background: #fef2f2;
+}
+
+.burst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.burst-stat-box {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+}
+
+.burst-stat-box strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--text-color);
+}
 
 /* Scenario Mode Tabs (Fixed vs Sequence) */
 .scenario-mode-tabs {
@@ -665,6 +759,32 @@ code {
   min-width: 24px;
 }
 
+/* Burst Runs Table */
+.burst-runs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.burst-runs-table th {
+  background: #f8fafc;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.burst-runs-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.burst-runs-table tr:hover {
+  background: #f8fafc;
+}
 
 @media (max-width: 768px) {
   .sequence-step-row {

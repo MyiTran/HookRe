@@ -11,6 +11,40 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_10_26_155455) do
+  create_table "burst_event_results", force: :cascade do |t|
+    t.integer "burst_run_id", null: false
+    t.integer "sequence", null: false
+    t.string "idempotency_key", null: false
+    t.string "outcome", null: false
+    t.integer "status_code"
+    t.string "hookyard_event_id"
+    t.string "error_message"
+    t.integer "duration_ms"
+    t.datetime "sent_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["burst_run_id", "sequence"], name: "index_burst_event_results_on_burst_run_id_and_sequence"
+    t.index ["burst_run_id"], name: "index_burst_event_results_on_burst_run_id"
+  end
+
+  create_table "burst_runs", force: :cascade do |t|
+    t.string "batch_id", null: false
+    t.string "event_type", null: false
+    t.integer "requested_count", null: false
+    t.integer "concurrency", default: 5, null: false
+    t.integer "interval_ms", default: 0, null: false
+    t.string "status", default: "running", null: false
+    t.integer "accepted_count", default: 0, null: false
+    t.integer "duplicate_count", default: 0, null: false
+    t.integer "rejected_count", default: 0, null: false
+    t.integer "failed_count", default: 0, null: false
+    t.datetime "started_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_burst_runs_on_created_at"
+  end
 
   create_table "received_webhooks", force: :cascade do |t|
     t.string "request_id"
@@ -46,4 +80,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_155455) do
     t.index ["route_key"], name: "index_receiver_settings_on_route_key", unique: true
   end
 
+  add_foreign_key "burst_event_results", "burst_runs"
 end

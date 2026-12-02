@@ -34,7 +34,7 @@ class SenderIntegrationTest < ActionDispatch::IntegrationTest
 
     with_fake_http(fake_http) do
       post send_event_path, params: {
-        hookyard_url: "http://localhost:3000/api/v1/events",
+        hookyard_url: "https://hookyard-api.onrender.com/api/v1/events",
         api_token: "test_token_abc",
         event_type: "invoice.paid",
         idempotency_key: "idemp_test_1",
@@ -67,7 +67,7 @@ class SenderIntegrationTest < ActionDispatch::IntegrationTest
 
     with_fake_http(fake_http) do
       post send_event_path, params: {
-        hookyard_url: "http://localhost:3000/api/v1/events",
+        hookyard_url: "https://hookyard-api.onrender.com/api/v1/events",
         api_token: "",
         event_type: "order.created",
         idempotency_key: "idemp_no_token",
@@ -93,7 +93,7 @@ class SenderIntegrationTest < ActionDispatch::IntegrationTest
 
     with_fake_http(fake_http) do
       post send_event_path, params: {
-        hookyard_url: "http://localhost:3000/api/v1/events",
+        hookyard_url: "https://hookyard-api.onrender.com/api/v1/events",
         api_token: "test_token",
         event_type: "order.created",
         idempotency_key: "idemp_reuse",
@@ -113,7 +113,7 @@ class SenderIntegrationTest < ActionDispatch::IntegrationTest
 
   test "submitting invalid JSON uses POST-Redirect-GET and shows validation error" do
     post send_event_path, params: {
-      hookyard_url: "http://localhost:3000/api/v1/events",
+      hookyard_url: "https://hookyard-api.onrender.com/api/v1/events",
       api_token: "test_token",
       event_type: "order.created",
       idempotency_key: "idemp_test_2",
@@ -134,7 +134,7 @@ class SenderIntegrationTest < ActionDispatch::IntegrationTest
 
     with_fake_http(fake_http) do
       post send_event_path, params: {
-        hookyard_url: "http://localhost:3000/api/v1/events",
+        hookyard_url: "https://hookyard-api.onrender.com/api/v1/events",
         api_token: "test_token",
         event_type: "order.created",
         idempotency_key: "idemp_test_3",

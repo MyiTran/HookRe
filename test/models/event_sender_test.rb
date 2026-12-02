@@ -28,7 +28,7 @@ class EventSenderTest < ActiveSupport::TestCase
 
   test "valid JSON builds expected HookYard request" do
     sender = EventSender.new(
-      url: "http://localhost:3000/api/v1/events",
+      url: "https://hookyard-api.onrender.com/api/v1/events",
       token: "secret_token_123",
       event_type: "order.created",
       idempotency_key: "idemp_abc",
@@ -60,7 +60,7 @@ class EventSenderTest < ActiveSupport::TestCase
 
   test "missing token behavior: does not set Authorization header" do
     sender = EventSender.new(
-      url: "http://localhost:3000/api/v1/events",
+      url: "https://hookyard-api.onrender.com/api/v1/events",
       token: "",
       event_type: "order.created",
       idempotency_key: "idemp_abc",
@@ -80,7 +80,7 @@ class EventSenderTest < ActiveSupport::TestCase
 
   test "invalid JSON shows validation error" do
     sender = EventSender.new(
-      url: "http://localhost:3000/api/v1/events",
+      url: "https://hookyard-api.onrender.com/api/v1/events",
       token: "token",
       event_type: "order.created",
       idempotency_key: "idemp_abc",
@@ -112,7 +112,7 @@ class EventSenderTest < ActiveSupport::TestCase
 
   test "timeout handled cleanly" do
     sender = EventSender.new(
-      url: "http://localhost:3000/api/v1/events",
+      url: "https://hookyard-api.onrender.com/api/v1/events",
       token: "token",
       event_type: "order.created",
       idempotency_key: "idemp_abc",
@@ -130,7 +130,7 @@ class EventSenderTest < ActiveSupport::TestCase
 
   test "non-2xx response from HookYard handled cleanly" do
     sender = EventSender.new(
-      url: "http://localhost:3000/api/v1/events",
+      url: "https://hookyard-api.onrender.com/api/v1/events",
       token: "token",
       event_type: "order.created",
       idempotency_key: "idemp_abc",

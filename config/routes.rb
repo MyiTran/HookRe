@@ -2,6 +2,17 @@ Rails.application.routes.draw do
   root "home#index"
 
   post "/send_event", to: "home#send_event", as: :send_event
+  post "/send_burst_events", to: "burst_runs#create", as: :send_burst_events
+
+  resources :burst_runs, only: [:create] do
+    member do
+      get :status
+      post :cancel
+    end
+    collection do
+      delete :clear, to: "burst_runs#clear", as: :clear
+    end
+  end
 
   post "/response_mode", to: "settings#update_response_mode", as: :response_mode
   post "/receiver_settings", to: "settings#update_receiver_setting", as: :update_receiver_setting

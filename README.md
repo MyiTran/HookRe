@@ -64,7 +64,7 @@ Follow this exact step-by-step checklist to test HookYard Phase 5:
 ### 3. Send Event & Verify Delivery
 8. Copy your HookYard **Project API Token** into the HookRe **Sender** form.
 9. Enter event details:
-   - **HookYard API URL**: `http://localhost:3000/api/v1/events`
+   - **HookYard API URL**: `https://hookyard-api.onrender.com/api/v1/events`
    - **Event Type**: `order.created`
    - **Idempotency Key**: Use a unique key (e.g. `evt_test_001`)
    - **Payload**: `{"order_id": "ORD-001", "amount": 120000}`
